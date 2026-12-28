@@ -672,4 +672,12 @@
       if (tuned < 2 && fCount < 600) requestAnimationFrame(tick);
     });
   })();
+  /* small state hook for live checks */
+  window.__ashraqatState = function () {
+    return {
+      mode: (window.__ashraqat && window.__ashraqat.mode) || null,
+      points: (window.__ashraqat && window.__ashraqat.points) || 0,
+      yaw: yaw, pitch: pitch, t: t, camZ: camZ, shiftY: shiftY
+    };
+  };
 })();
