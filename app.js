@@ -200,9 +200,11 @@
       var n = Math.round(1700 * DENS);
       for (var i = 0; i < n; i++) {
         var a = rnd() * 6.2831;
-        var ex = Math.cos(a) * 0.215 * sign + 0.075 * sign;
+        var ex = Math.cos(a) * 0.215 + 0.075;
         var ey = Math.sin(a) * 0.125;
-        var px = ex, py = cy + ey, pz = cz + 0.040 * Math.sin(a * 2.0);
+        var px = sign * ex * 0.94;
+        var py = cy + ey;
+        var pz = cz + ex * 0.58 * sign + 0.030 * Math.sin(a * 2.0);
         var ta = rnd() * 6.2831;
         var tr = 0.052 * (0.45 + 0.55 * rnd());
         var sh = 0.62 + 0.45 * (0.5 + 0.5 * Math.cos(ta)) + 0.10 * (rnd() - 0.5);
@@ -573,7 +575,7 @@
     intro += (1 - intro) * Math.min(1, dt * 1.5);
     if (intro > 0.999) intro = 1;
 
-    if (!pointerActive) yawIdle += dt * (reduceMotion ? 0.03 : 0.14);
+    if (!pointerActive) yawIdle += dt * (reduceMotion ? 0.025 : 0.11);
 
     var ease = Math.min(1, dt * 3.2);
     yaw += (yawIdle + yawTarget - yaw) * ease;
